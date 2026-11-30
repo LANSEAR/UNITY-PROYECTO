@@ -90,11 +90,11 @@ La exploración también contribuirá a la progresión narrativa: los escenarios
 
 | Mecánica | Descripción | Control | Nivel en el que aparece |
 |---|---|---|---|
-| **Combate con espada** | El protagonista podrá atacar a los enemigos mediante ataques cuerpo a cuerpo. Se estudiará la posibilidad de combinar varios golpes. | Por definir | Nivel 1 |
+| **Combate con espada** | El protagonista puede realizar ataques cuerpo a cuerpo y encadenar un segundo golpe en el prototipo. | Clic izquierdo; clic de seguimiento para el combo | PrototypeLevel (prototipo) |
 | **Habilidades mágicas** | El protagonista podrá utilizar habilidades mágicas que servirán para combatir o interactuar con determinados elementos del entorno. Su funcionamiento está pendiente de concretar. | Por definir | Por definir |
-| **Bloqueo** | El protagonista podrá defenderse de determinados ataques enemigos mediante una acción de bloqueo, si finalmente se implementa. | Por definir | Por definir |
+| **Bloqueo** | El prototipo permite activar la acción y su animación de bloqueo. Su efecto frente al daño debe comprobarse con un enemigo que ataque. | F | PrototypeLevel (prototipo) |
 | **Interacción con mecanismos** | El jugador podrá interactuar con elementos del escenario para resolver puzles y desbloquear caminos. | Por definir | Nivel 1 |
-| **Exploración vertical** | Algunos tramos podrán requerir subir escaleras, trepar o alcanzar plataformas situadas a diferentes alturas. | Por definir | Según el diseño de los niveles |
+| **Escalada de muros y escaleras** | El personaje puede iniciar la escalada de un muro al pulsar salto en el aire junto a él. En una escalera, puede agarrarse y subir o bajar dentro de su zona de detección. Son mecánicas distintas. | Muro: Espacio en el aire junto al muro. Escalera: W/S o flechas arriba/abajo. | PrototypeLevel (prototipo) |
 
 El movimiento horizontal y el salto constituyen las acciones básicas del plataformas y no se contabilizan como mecánicas adicionales a efectos de la rúbrica.
 
@@ -102,22 +102,34 @@ Las mecánicas opcionales se confirmarán después de comprobar las animaciones 
 
 ## 6. Controles
 
-Los controles estarán diseñados para teclado y priorizarán la accesibilidad y la respuesta rápida durante el movimiento, el combate y la interacción con el entorno.
+El prototipo utiliza controles de teclado para el movimiento, el combate y la escalada. Los controles de mando y los de las mecánicas todavía no implementadas están pendientes de definir.
 
 | Acción | Teclado | Mando |
 |---|---|---|
 | Moverse a izquierda/derecha | A/D o flechas izquierda/derecha | Por definir |
+| Subir o bajar escaleras | W/S o flechas arriba/abajo, dentro de la zona de la escalera | Por definir |
+| Escalar un muro | Espacio en el aire junto al muro escalable | Por definir |
 | Saltar | Espacio | Por definir |
-| Atacar con espada | J | Por definir |
-| Utilizar habilidad mágica | K | Por definir |
-| Interactuar con el entorno | E | Por definir |
-| Abrir menú de pausa | Esc | Por definir |
+| Correr | Mayús izquierda o derecha mientras se mueve | Por definir |
+| Agacharse (fuera de una escalera) | S o flecha abajo | Por definir |
+| Deslizarse | Mayús + Ctrl mientras se mueve | Por definir |
+| Atacar con espada | Clic izquierdo; otro clic permite solicitar el segundo golpe del combo | Por definir |
+| Bloquear | F | Por definir |
+| Utilizar habilidad mágica | Sin asignar; mecánica planificada, no implementada en el prototipo | Por definir |
+| Interactuar con el entorno | Sin asignar; interacción planificada, no implementada en el prototipo | Por definir |
+| Abrir menú de pausa | Sin asignar; menú de pausa no implementado en el prototipo | Por definir |
 
-Los controles definitivos se comprobarán durante el prototipo para asegurar que resultan cómodos y adecuados al ritmo del juego. La asignación de controles para mando queda pendiente de decidir.
+Los controles de teclado indicados corresponden a la implementación actual del prototipo. Al escalar una escalera, el personaje también la abandona si se mueve horizontalmente, pulsa Espacio o hace clic izquierdo; este último control comparte entrada con el ataque. La asignación para mando queda pendiente de decidir y probar.
 
 Las acciones disponibles en cada momento dependerán de las mecánicas implementadas y de las situaciones del juego.
 
 ## 7. Niveles
+
+
+
+### PrototypeLevel
+
+Escena de pruebas del personaje y de sus interacciones básicas con el entorno. Incluye suelo, zonas de daño con pinchos, un obstáculo para probar el deslizamiento, un muro escalable, un enemigo de prueba y una escalera con una zona de detección y elementos visuales. Esta escena sirve para comprobar mecánicas de forma aislada y no representa todavía el diseño final del Nivel 1.
 
 ### Nivel 1: Las ruinas olvidadas
 
@@ -278,9 +290,68 @@ El protagonista utilizará sprites pixel art con animaciones de movimiento, comb
 
 ## 16. Diario de desarrollo
 
-### AAAA-MM-DD
+#### 2026-10-10 — 1aa03e42 — Initial commit
 
-*Añadir fecha, tareas realizadas, decisiones tomadas, problemas encontrados y próximos pasos.*
+- **Tareas realizadas:** crear la base del proyecto Unity, añadir la escena inicial, ajustes del proyecto, paquetes, configuración URP 2D y archivos de Git y VS Code.
+- **Decisiones tomadas:** no constan en el mensaje ni en los detalles del commit.
+- **Problemas encontrados:** no constan.
+- **Próximos pasos:** no constan en el commit. El siguiente commit del historial inició el GDD.
+
+#### 2026-10-10 — Elaboración inicial del GDD (registro agrupado hasta 2026-10-17)
+
+**Commits agrupados:**
+
+- `2026-10-10` — `9f27227e` — Comienzo de GDD.
+- `2026-10-11` — `ab40d4da` — GDD Continuado.
+- `2026-10-13` — `4eace9c4` — Punto 11 completado.
+- `2026-10-17` — `1ec56182` — GDD Formateado.
+
+- **Tareas realizadas:** se creó la estructura inicial del documento y se desarrollaron la ficha, el concepto, los pilares y las referencias. Después se ampliaron la historia y ambientación, el objetivo y bucle de juego, la victoria y derrota, la progresión, las mecánicas, los controles y la descripción de los tres niveles. También se añadieron el protagonista, el personaje tutorial, los enemigos, el flujo de pantallas, el HUD, los menús y la dirección de arte. El último commit reorganizó y formateó el contenido.
+- **Decisiones tomadas:** el GDD dejó documentada como propuesta una aventura 2D de plataformas y puzles, de fantasía medieval oscura, con avance lineal por tres niveles y narrativa principalmente ambiental. Se anotaron Castlevania, Kirby y Dark Souls como referencias. El historial no explica la motivación de estas propuestas.
+- **Problemas encontrados:** los commits no registran problemas. El título `Punto 11 completado` no coincide claramente con el diff: ese commit amplió personajes, interfaz y dirección de arte; el apartado actual de sonido y música sigue pendiente.
+- **Próximos pasos:** según el GDD al terminar este grupo de commits, quedaban por definir sonido y música, efectos visuales y *game feel*, recursos de terceros, declaración de uso de IA y aspectos técnicos. También quedaban por probar los controles y el prototipo.
+
+*Registro reconstruido a partir de los cambios de Git y del GDD resultante; los motivos, problemas y próximos pasos que no aparecen allí se indican como no registrados o pendientes.*
+
+#### 2026-10-18 — Prototipo de personaje y primeros movimientos (registro agrupado hasta 2026-10-26)
+
+**Commits agrupados:**
+
+- `2026-10-18` — `1cbd7ccb` — Nivel Prototipo.
+- `2026-10-19` — `a1e9cf20` — Añadido Crouch.
+- `2026-10-19` — `665459bd` — Corregidos walk y run.
+- `2026-10-21` — `a51bd50e` — Añadido Salto.
+- `2026-10-23` — `2870c872` — Ataque derecho corregido.
+- `2026-10-23` — `046e3917` — Ataque derecho corregido.
+- `2026-10-23` — `2f153e84` — Ataque derecho corregido_.
+- `2026-10-25` — `de92656d` — Corregido Correr.
+- `2026-10-26` — `8455d17f` — Ataque Corregido.
+
+- **Tareas realizadas:** se creó `PrototypeLevel` con el jugador, su escena y el Animator inicial, además de la base de movimiento. Se añadieron las animaciones de agacharse, caminar, correr y deslizarse, y se ajustó el movimiento para distinguir estados y dirección. Después se incorporaron la detección del suelo y el salto, junto con la primera animación de ataque. Varios commits ajustaron el nombre y la ruta de los estados de ataque, el Animator y la forma de finalizar el ataque. Finalmente se añadieron animaciones para un segundo golpe y código para solicitar y ejecutar un combo.
+- **Decisiones tomadas:** el prototipo utiliza `Rigidbody2D` para el movimiento y parámetros del Animator para coordinar las animaciones. El código documenta Espacio para saltar, Mayús para correr, Ctrl durante la carrera para deslizarse y clic izquierdo para atacar; se crearon animaciones orientadas a ambos sentidos. Git no registra por qué se eligieron estos controles ni los motivos concretos de cada ajuste del Animator.
+- **Problemas encontrados:** los mensajes repetidos “Ataque derecho corregido” no describen qué fallaba originalmente. El commit `de92656d`, titulado “Corregido Correr”, añade principalmente recursos y clips del segundo ataque; el título no coincide claramente con el diff. No constan errores concretos ni pruebas realizadas.
+- **Próximos pasos:** reconstruido retrospectivamente a partir de los commits posteriores: el `2026-10-26` (`6c0f8755`) corrigió colisiones del personaje y el `2026-10-28` (`3aff9f8e`) añadió un obstáculo para probar el deslizamiento junto con la escalada de muros. El historial no indica si estas tareas ya estaban previstas al cerrar este grupo.
+
+
+#### 2026-10-26 — Ajustes y nuevas mecánicas del prototipo (registro agrupado hasta 2026-11-15)
+
+**Commits agrupados:**
+
+- `2026-10-26` — `6c0f8755` — Fix: Colisiones Personaje.
+- `2026-10-28` — `3aff9f8e` — Add: Muro Deslizamiento.
+- `2026-10-30` — `19843343` — Fix: arreglado enganche en muro.
+- `2026-10-30` — `96f8977c` — Fix: pulido el enganche.
+- `2026-11-01` — `13359aa0` — Add: segunda pared escalable.
+- `2026-11-01` — `84e1d811` — Add: Enemigo Prueba.
+- `2026-11-15` — `4b5c405e` — Add: Agente CODEX.
+- `2026-11-15` — `e9ca08b4` — Add: Escalera con animación.
+
+- **Tareas realizadas:** se ajustaron las colisiones del personaje y se añadieron animación de bloqueo y pinchos al prototipo. Se implementó la escalada de muros y se revisó el enganche en varios commits; después se añadió otra pared escalable. Se incorporó un enemigo de prueba con animaciones de reposo y muerte, vida y recepción de daño. También se añadieron `AGENTS.md`, las skills del proyecto y un informe de auditoría, junto con configuración del paquete Unity AI Assistant. Por último, se incorporó la escalada de escaleras con su script, animación y zona visual y de detección en `PrototypeLevel`.
+- **Decisiones tomadas:** los cambios reutilizaron los componentes, scripts y Animator existentes para añadir mecánicas al prototipo. La escalada de muros y la de escaleras quedaron separadas. Git no registra la motivación de las decisiones de diseño ni los criterios para elegir los valores de física.
+- **Problemas encontrados:** los títulos de los commits de corrección indican ajustes de colisiones y del enganche al muro, pero no describen el síntoma original. Los mensajes de Git no documentan errores concretos ni resultados de pruebas.
+- **Próximos pasos:** el historial no incluye una lista explícita. Quedaba pendiente comprobar en el Editor las colisiones, el daño, el enemigo, la escalada de muros y la subida y bajada por la escalera, además de confirmar las animaciones y la salida de la escalada.
+
+
 
 ## 17. Pruebas con jugadores
 
