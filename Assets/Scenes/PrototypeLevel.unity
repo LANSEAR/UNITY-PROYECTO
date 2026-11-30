@@ -1878,6 +1878,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1620113897}
   - component: {fileID: 1620113898}
+  - component: {fileID: 1620113899}
   m_Layer: 0
   m_Name: GestorPausa
   m_TagString: Untagged
@@ -1914,6 +1915,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MenuPausa
   jugador: {fileID: 0}
   teclaPausa: 27
+--- !u!114 &1620113899
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1620113896}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edf9673a50019254c848fd0d63cb6e38, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuOpciones
 --- !u!1 &1656204536
 GameObject:
   m_ObjectHideFlags: 0
@@ -2297,7 +2310,7 @@ Transform:
   m_GameObject: {fileID: 1741738933}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.23, y: -2.33, z: 0}
+  m_LocalPosition: {x: -7.2, y: -2.33, z: 0}
   m_LocalScale: {x: 0.884, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

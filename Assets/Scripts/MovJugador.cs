@@ -55,7 +55,7 @@ public class MovimientoJugador : MonoBehaviour
     private Vector2 offsetNormal;
     private Vector2 destinoEscalada;
 
-    private Vector3 posicionInicial;
+    private MenuMuerte menuMuerte;
 
     private float gravedadNormal;
     private float velocidadAnimatorNormal = 1f;
@@ -69,6 +69,7 @@ public class MovimientoJugador : MonoBehaviour
     private bool saltando;
     private bool atacando;
     private bool bloqueando;
+    private bool muerto;
 
     private bool escalando;
     private bool tocandoMuro;
@@ -95,6 +96,7 @@ public class MovimientoJugador : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         colliderJugador = GetComponent<CapsuleCollider2D>();
+        menuMuerte = GetComponent<MenuMuerte>();
 
         if (animator != null)
         {
@@ -111,7 +113,6 @@ public class MovimientoJugador : MonoBehaviour
             }
         }
 
-        posicionInicial = transform.position;
         vidaActual = vidaMaxima;
 
         if (rb != null)
@@ -142,6 +143,9 @@ public class MovimientoJugador : MonoBehaviour
     void Update()
     {
         if (rb == null || animator == null)
+            return;
+
+        if (muerto)
             return;
 
         movimientoHorizontal = Input.GetAxisRaw("Horizontal");
@@ -682,7 +686,7 @@ public class MovimientoJugador : MonoBehaviour
     // RECIBIR DAÑO
     public void RecibirDano(int cantidad)
     {
-        if (cantidad <= 0 || vidaActual <= 0)
+        if (cantidad <= 0 || vidaActual <= 0 || muerto)
             return;
 
         vidaActual = Mathf.Max(0, vidaActual - cantidad);
@@ -690,24 +694,22 @@ public class MovimientoJugador : MonoBehaviour
         Debug.Log("Vida del jugador: " + vidaActual);
 
         if (vidaActual <= 0)
-            ReiniciarJugador();
+            Morir();
     }
 
-    // REINICIAR JUGADOR
-    void ReiniciarJugador()
+    // MOSTRAR LA PANTALLA DE MUERTE
+    private void Morir()
     {
+        muerto = true;
         SalirEscalera();
         escaleraActual = null;
         escalerasPorCollider.Clear();
-        transform.position = posicionInicial;
 
         if (rb != null)
         {
             rb.linearVelocity = Vector2.zero;
             rb.gravityScale = gravedadNormal;
         }
-
-        vidaActual = vidaMaxima;
 
         atacando = false;
         escalando = false;
@@ -732,9 +734,18 @@ public class MovimientoJugador : MonoBehaviour
             animator.SetBool("Saltando", false);
             animator.SetBool("Deslizando", false);
             animator.SetBool("Escalando", false);
+            animator.SetBool("EscalandoEscalera", false);
+            animator.SetFloat("Velocidad", 0f);
         }
 
-        Debug.Log("Jugador reiniciado. Vida: " + vidaActual);
+        if (menuMuerte != null)
+        {
+            menuMuerte.Mostrar();
+        }
+        else
+        {
+            Debug.LogError("Falta MenuMuerte en el jugador. Añádelo a WarriorManRun_0.");
+        }
     }
 
     // MOVIMIENTO FÍSICO
@@ -742,6 +753,12 @@ public class MovimientoJugador : MonoBehaviour
     {
         if (rb == null)
             return;
+
+        if (muerto)
+        {
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
 
         // Movimiento de escalada.
         if (escalando)

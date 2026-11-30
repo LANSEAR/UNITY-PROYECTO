@@ -6,15 +6,44 @@ using UnityEngine.EventSystems;
 public class MenuPrincipal : MonoBehaviour
 {
     private Text mensaje;
+    private MenuOpciones menuOpciones;
+    private AudioSource audioMusica;
+    private Transform raizCanvas;
+    private Button botonJugar;
 
     private void Awake()
     {
+        ConfigurarMusica();
         ConstruirMenu();
     }
 
+    private void ConfigurarMusica()
+    {
+        audioMusica = GetComponent<AudioSource>();
+        if (audioMusica == null)
+        {
+            audioMusica = gameObject.AddComponent<AudioSource>();
+        }
+
+        AudioClip pista = Resources.Load<AudioClip>("Music/ClementPanchout_TheYoungPriest");
+        if (pista == null)
+        {
+            Debug.LogError("No se encontró la música del menú en Resources/Music.");
+            return;
+        }
+
+        audioMusica.clip = pista;
+        audioMusica.loop = true;
+        audioMusica.playOnAwake = false;
+        audioMusica.spatialBlend = 0f;
+        audioMusica.volume = PlayerPrefs.GetFloat("AventuraMedieval_VolumenMusica", audioMusica.volume);
+        audioMusica.Play();
+    }
     private void ConstruirMenu()
     {
         GameObject objetoCanvas = new GameObject("CanvasMenu", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+        raizCanvas = objetoCanvas.transform;
+        menuOpciones = GetComponent<MenuOpciones>();
         Canvas canvas = objetoCanvas.GetComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
 
@@ -44,15 +73,15 @@ public class MenuPrincipal : MonoBehaviour
 
         CrearTexto(objetoCanvas.transform, "AVENTURA\nMEDIEVAL", 78, new Color(0.93f, 0.82f, 0.66f), fuente, new Vector2(90f, 260f), new Vector2(650f, 185f), TextAnchor.MiddleCenter);
 
-        Button jugar = CrearBoton(objetoCanvas.transform, "JUGAR", new Vector2(95f, 65f), fuente, IniciarJuego);
-        CrearBoton(objetoCanvas.transform, "OPCIONES", new Vector2(95f, -55f), fuente, MostrarPendiente);
+        botonJugar = CrearBoton(objetoCanvas.transform, "JUGAR", new Vector2(95f, 65f), fuente, IniciarJuego);
+        CrearBoton(objetoCanvas.transform, "OPCIONES", new Vector2(95f, -55f), fuente, AbrirOpciones);
         CrearBoton(objetoCanvas.transform, "CRÉDITOS", new Vector2(95f, -175f), fuente, MostrarPendiente);
         CrearBoton(objetoCanvas.transform, "SALIR", new Vector2(95f, -295f), fuente, SalirDelJuego);
         mensaje = CrearTexto(objetoCanvas.transform, "", 24, new Color(0.94f, 0.79f, 0.52f), fuente, new Vector2(95f, -420f), new Vector2(650f, 55f), TextAnchor.MiddleCenter);
 
         if (EventSystem.current != null)
         {
-            EventSystem.current.SetSelectedGameObject(jugar.gameObject);
+            EventSystem.current.SetSelectedGameObject(botonJugar.gameObject);
         }
     }
 
@@ -143,6 +172,22 @@ public class MenuPrincipal : MonoBehaviour
         SceneManager.LoadScene("PrototypeLevel");
     }
 
+    private void AbrirOpciones()
+    {
+        if (menuOpciones != null)
+        {
+            menuOpciones.Mostrar(raizCanvas, SeleccionarJugar, audioMusica);
+        }
+    }
+
+    private void SeleccionarJugar()
+    {
+        if (EventSystem.current != null && botonJugar != null)
+        {
+            EventSystem.current.SetSelectedGameObject(botonJugar.gameObject);
+        }
+    }
+
     private void MostrarPendiente()
     {
         if (mensaje != null)
@@ -157,6 +202,8 @@ public class MenuPrincipal : MonoBehaviour
         Debug.Log("Salir del juego: esta acción solo cierra una compilación.");
     }
 }
+
+
 
 
 
