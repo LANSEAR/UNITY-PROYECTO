@@ -28,17 +28,27 @@ public class MenuMuerte : MonoBehaviour
 
     public void Mostrar()
     {
+        MostrarResultado(false);
+    }
+
+    public void MostrarVictoria()
+    {
+        MostrarResultado(true);
+    }
+
+    private void MostrarResultado(bool victoria)
+    {
         if (mostrado)
             return;
 
         mostrado = true;
 
-        if (sonidoMuerte != null)
+        if (!victoria && sonidoMuerte != null)
         {
             float volumen = PlayerPrefs.GetFloat("AventuraMedieval_VolumenEfectos", 1f);
             fuenteAudio.PlayOneShot(sonidoMuerte, Mathf.Clamp01(volumen));
         }
-        else
+        else if (!victoria)
         {
             Debug.LogWarning("Asigna sci_fi_error.wav en el componente MenuMuerte.");
         }
@@ -49,7 +59,7 @@ public class MenuMuerte : MonoBehaviour
             menuPausa.enabled = false;
         }
 
-        CrearInterfaz();
+        CrearInterfaz(victoria);
         panelMuerte.SetActive(true);
 
         Time.timeScale = 0f;
@@ -64,7 +74,7 @@ public class MenuMuerte : MonoBehaviour
         }
     }
 
-    private void CrearInterfaz()
+    private void CrearInterfaz(bool victoria)
     {
         if (panelMuerte != null)
             return;
@@ -102,8 +112,10 @@ public class MenuMuerte : MonoBehaviour
         rectContenido.anchoredPosition = Vector2.zero;
         rectContenido.sizeDelta = new Vector2(760f, 460f);
 
-        CrearTexto(contenido.transform, "HAS MUERTO", 58, new Vector2(0f, 115f), new Vector2(680f, 100f));
-        CrearBoton(contenido.transform, "REAPARECER", new Vector2(0f, 5f), true, Reaparecer);
+        string titulo = victoria ? "¡HAS GANADO!" : "HAS MUERTO";
+        string textoReintento = victoria ? "VOLVER A JUGAR" : "REAPARECER";
+        CrearTexto(contenido.transform, titulo, 58, new Vector2(0f, 115f), new Vector2(680f, 100f));
+        CrearBoton(contenido.transform, textoReintento, new Vector2(0f, 5f), true, Reaparecer);
         CrearBoton(contenido.transform, "MENÚ PRINCIPAL", new Vector2(0f, -100f), false, VolverAlMenuPrincipal);
 
         panelMuerte.SetActive(false);

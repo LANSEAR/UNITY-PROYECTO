@@ -8,11 +8,31 @@ public class Enemigo : MonoBehaviour
     public int vidaActual;
 
     private Animator animator;
+    private MenuMuerte menuMuerte;
     private bool muerto;
+    private bool tieneParametroHerido;
 
     void Start()
     {
         animator = GetComponent<Animator>();
+        menuMuerte = FindAnyObjectByType<MenuMuerte>();
+
+        if (animator != null)
+        {
+            foreach (AnimatorControllerParameter parametro in animator.parameters)
+            {
+                if (parametro.name == "Herido" && parametro.type == AnimatorControllerParameterType.Trigger)
+                {
+                    tieneParametroHerido = true;
+                    break;
+                }
+            }
+
+            if (!tieneParametroHerido)
+            {
+                Debug.LogWarning("Falta el trigger Herido en el Animator del enemigo.");
+            }
+        }
 
         vidaActual = vidaMaxima;
 
@@ -36,10 +56,27 @@ public class Enemigo : MonoBehaviour
         {
             Morir();
         }
+        else if (tieneParametroHerido)
+        {
+            animator.ResetTrigger("Herido");
+            animator.SetTrigger("Herido");
+        }
     }
 
     public void DestruirEnemigo()
     {
+        if (muerto)
+        {
+            if (menuMuerte != null)
+            {
+                menuMuerte.MostrarVictoria();
+            }
+            else
+            {
+                Debug.LogWarning("No se encontró MenuMuerte para mostrar la pantalla de victoria.");
+            }
+        }
+
         Destroy(gameObject);
     }
     // MORIR
@@ -47,7 +84,15 @@ public class Enemigo : MonoBehaviour
     {
         muerto = true;
 
-        animator.SetBool("Muerto", true);
+        if (animator != null)
+        {
+            if (tieneParametroHerido)
+            {
+                animator.ResetTrigger("Herido");
+            }
+
+            animator.SetBool("Muerto", true);
+        }
 
         Debug.Log("El enemigo ha muerto.");
     }

@@ -1,5 +1,6 @@
 
 using UnityEngine;
+using System.Collections;
 using System.Collections.Generic;
 
 public class MovimientoJugador : MonoBehaviour
@@ -56,6 +57,7 @@ public class MovimientoJugador : MonoBehaviour
     private Vector2 destinoEscalada;
 
     private MenuMuerte menuMuerte;
+    private Vector3 posicionInicial;
 
     private float gravedadNormal;
     private float velocidadAnimatorNormal = 1f;
@@ -97,6 +99,7 @@ public class MovimientoJugador : MonoBehaviour
         animator = GetComponent<Animator>();
         colliderJugador = GetComponent<CapsuleCollider2D>();
         menuMuerte = GetComponent<MenuMuerte>();
+        posicionInicial = transform.position;
 
         if (animator != null)
         {
@@ -736,15 +739,104 @@ public class MovimientoJugador : MonoBehaviour
             animator.SetBool("Escalando", false);
             animator.SetBool("EscalandoEscalera", false);
             animator.SetFloat("Velocidad", 0f);
+            animator.SetFloat("Direccion", direccion);
+            animator.ResetTrigger("Muerte");
+            animator.SetTrigger("Muerte");
         }
 
+        StartCoroutine(EsperarAnimacionMuerte());
+    }
+
+    private IEnumerator EsperarAnimacionMuerte()
+    {
+        string nombreEstado = direccion < 0f
+            ? "Base Layer.LeftDeath"
+            : "Base Layer.MainDeath";
+
+        float tiempoEspera = 0f;
+        while (!animator.GetCurrentAnimatorStateInfo(0).IsName(nombreEstado) && tiempoEspera < 1f)
+        {
+            tiempoEspera += Time.unscaledDeltaTime;
+            yield return null;
+        }
+
+        if (!animator.GetCurrentAnimatorStateInfo(0).IsName(nombreEstado))
+        {
+            Debug.LogWarning("No se pudo iniciar la animación de muerte del jugador.");
+            FinalizarMuerte();
+            yield break;
+        }
+
+        while (animator.GetCurrentAnimatorStateInfo(0).IsName(nombreEstado) &&
+               animator.GetCurrentAnimatorStateInfo(0).normalizedTime < 1f)
+        {
+            yield return null;
+        }
+
+        FinalizarMuerte();
+    }
+
+    private void FinalizarMuerte()
+    {
         if (menuMuerte != null)
         {
             menuMuerte.Mostrar();
+            return;
         }
-        else
+
+        Debug.LogWarning("Falta MenuMuerte en WarriorManRun_0; se reaparecerá automáticamente.");
+        ReiniciarJugador();
+    }
+
+    private void ReiniciarJugador()
+    {
+        muerto = false;
+        vidaActual = vidaMaxima;
+        corriendo = false;
+        agachado = false;
+        deslizando = false;
+        saltando = false;
+        atacando = false;
+        bloqueando = false;
+        escalando = false;
+        enEscalera = false;
+        escaleraActual = null;
+        escalerasPorCollider.Clear();
+
+        if (rb != null)
         {
-            Debug.LogError("Falta MenuMuerte en el jugador. Añádelo a WarriorManRun_0.");
+            rb.position = posicionInicial;
+            rb.linearVelocity = Vector2.zero;
+            rb.gravityScale = gravedadNormal;
+        }
+
+        transform.position = posicionInicial;
+
+        if (colliderJugador != null)
+        {
+            colliderJugador.size = tamanoNormal;
+            colliderJugador.offset = offsetNormal;
+        }
+
+        if (animator != null)
+        {
+            animator.speed = velocidadAnimatorNormal;
+            animator.ResetTrigger("Muerte");
+            animator.SetBool("Atacando", false);
+            animator.SetBool("Combo", false);
+            animator.SetBool("Bloqueando", false);
+            animator.SetBool("Saltando", false);
+            animator.SetBool("Deslizando", false);
+            animator.SetBool("Escalando", false);
+            animator.SetBool("EscalandoEscalera", false);
+            animator.SetBool("Corriendo", false);
+            animator.SetBool("Agachado", false);
+            animator.SetFloat("Velocidad", 0f);
+            animator.Play(
+                direccion < 0f ? "Base Layer.Movimiento.LeftIdle" : "Base Layer.Movimiento.MainIdle",
+                0,
+                0f
+            );
         }
     }
 
