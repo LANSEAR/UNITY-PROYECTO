@@ -2153,7 +2153,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 5
+  orthographic size: 4.1666665
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -2178,7 +2178,7 @@ Transform:
   m_GameObject: {fileID: 1689880552}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.8, y: 0.33, z: -10}
+  m_LocalPosition: {x: -1.8, y: 1.38, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2242,7 +2242,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CamaraSeguirJugador
   jugador: {fileID: 273089958}
-  desplazamiento: {x: 2, y: 0, z: -10}
+  desplazamiento: {x: 2, y: 1.05, z: -10}
   suavizado: 0.15
 --- !u!1 &1825149007
 GameObject:
@@ -2492,7 +2492,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -5
+  m_SortingOrder: 5
   m_MaskInteraction: 0
   m_Sprite: {fileID: 4552838390712430263, guid: a13f55b178f53814aae4a81f1078f298, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -2514,7 +2514,7 @@ Transform:
   m_GameObject: {fileID: 1897199863}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.98, y: -2.076, z: 0}
+  m_LocalPosition: {x: 0.98, y: -2.19, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
