@@ -8,15 +8,12 @@ public class Enemigo : MonoBehaviour
     public int vidaActual;
 
     private Animator animator;
-    private MenuMuerte menuMuerte;
     private bool muerto;
     private bool tieneParametroHerido;
 
     void Start()
     {
         animator = GetComponent<Animator>();
-        menuMuerte = FindAnyObjectByType<MenuMuerte>();
-
         if (animator != null)
         {
             foreach (AnimatorControllerParameter parametro in animator.parameters)
@@ -65,18 +62,6 @@ public class Enemigo : MonoBehaviour
 
     public void DestruirEnemigo()
     {
-        if (muerto)
-        {
-            if (menuMuerte != null)
-            {
-                menuMuerte.MostrarVictoria();
-            }
-            else
-            {
-                Debug.LogWarning("No se encontró MenuMuerte para mostrar la pantalla de victoria.");
-            }
-        }
-
         Destroy(gameObject);
     }
     // MORIR

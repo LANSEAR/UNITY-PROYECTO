@@ -80,14 +80,14 @@ public class MenuPausa : MonoBehaviour
         }
 
         panelPausa = CrearPanelPantalla(raizCanvas, "PanelPausa");
-        contenidoPausa = CrearPanelContenido(panelPausa.transform, "ContenidoPausa", new Vector2(700f, 660f));
+        contenidoPausa = CrearPanelContenido(panelPausa.transform, "ContenidoPausa", new Vector2(430f, 390f));
         Transform contenido = contenidoPausa;
-        CrearTexto(contenido, "PAUSA", 68, new Vector2(0f, 235f), new Vector2(600f, 100f));
+        CrearTexto(contenido, "PAUSA", 46, new Vector2(0f, 145f), new Vector2(500f, 70f));
 
-        botonContinuar = CrearBoton(contenido, "CONTINUAR", new Vector2(0f, 115f), ContinuarJuego);
-        botonOpciones = CrearBoton(contenido, "OPCIONES", new Vector2(0f, 20f), AbrirOpciones);
-        CrearBoton(contenido, "MENÚ PRINCIPAL", new Vector2(0f, -75f), VolverAlMenuPrincipal);
-        CrearBoton(contenido, "SALIR", new Vector2(0f, -170f), SalirDelJuego);
+        botonContinuar = CrearBoton(contenido, "CONTINUAR", new Vector2(0f, 62f), ContinuarJuego);
+        botonOpciones = CrearBoton(contenido, "OPCIONES", new Vector2(0f, 0f), AbrirOpciones);
+        CrearBoton(contenido, "MENÚ PRINCIPAL", new Vector2(0f, -62f), VolverAlMenuPrincipal);
+        CrearBoton(contenido, "SALIR", new Vector2(0f, -124f), SalirDelJuego);
 
         panelPausa.SetActive(false);
     }
@@ -163,7 +163,7 @@ public class MenuPausa : MonoBehaviour
         rect.anchorMax = new Vector2(0.5f, 0.5f);
         rect.pivot = new Vector2(0.5f, 0.5f);
         rect.anchoredPosition = posicion;
-        rect.sizeDelta = new Vector2(540f, 76f);
+        rect.sizeDelta = new Vector2(320f, 50f);
 
         Image fondo = objeto.GetComponent<Image>();
         fondo.color = new Color(0.48f, 0.32f, 0.18f, 0.82f);
@@ -178,7 +178,7 @@ public class MenuPausa : MonoBehaviour
         boton.colors = colores;
         boton.onClick.AddListener(accion);
 
-        CrearTexto(objeto.transform, etiqueta, 30, Vector2.zero, new Vector2(524f, 68f));
+        CrearTexto(objeto.transform, etiqueta, 22, Vector2.zero, new Vector2(300f, 44f));
         return boton;
     }
 
