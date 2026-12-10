@@ -82,6 +82,7 @@ public class MovimientoJugador : MonoBehaviour
     private bool enEscalera;
     private float movimientoVerticalEscalera;
     private bool tieneParametroEscalandoEscalera;
+    private Collider2D colliderSuperficieIgnorada;
 
     private const string nombreParametroEscalandoEscalera = "EscalandoEscalera";
 
@@ -418,6 +419,12 @@ public class MovimientoJugador : MonoBehaviour
 
         enEscalera = true;
         movimientoVerticalEscalera = movimientoVertical;
+
+        if (colliderJugador != null && escaleraActual.SuperficieSuperior != null)
+        {
+            colliderSuperficieIgnorada = escaleraActual.SuperficieSuperior;
+            Physics2D.IgnoreCollision(colliderJugador, colliderSuperficieIgnorada, true);
+        }
         corriendo = false;
         agachado = false;
         deslizando = false;
@@ -426,6 +433,7 @@ public class MovimientoJugador : MonoBehaviour
         rb.linearVelocity = Vector2.zero;
 
         ActualizarAnimacionEscalera(true);
+        animator.Play("Base Layer.MainLadderClimb", 0, 0f);
     }
 
     private void SalirEscalera()
@@ -434,8 +442,15 @@ public class MovimientoJugador : MonoBehaviour
             return;
 
         enEscalera = false;
-        escaleraActual = null;
         movimientoVerticalEscalera = 0f;
+
+        if (colliderJugador != null && colliderSuperficieIgnorada != null)
+        {
+            Physics2D.IgnoreCollision(colliderJugador, colliderSuperficieIgnorada, false);
+            colliderSuperficieIgnorada = null;
+        }
+
+        escaleraActual = ObtenerEscaleraEnContacto();
 
         if (rb != null)
         {
