@@ -48,6 +48,9 @@ public class MovimientoJugador : MonoBehaviour
     public int vidaMaxima = 3;
     public int vidaActual;
 
+    [Header("Caída")]
+    [SerializeField, Min(0.1f)] private float distanciaCaidaMuerte = 10f;
+
     private Rigidbody2D rb;
     private Animator animator;
     private CapsuleCollider2D colliderJugador;
@@ -151,6 +154,12 @@ public class MovimientoJugador : MonoBehaviour
 
         if (muerto)
             return;
+
+        if (transform.position.y <= posicionInicial.y - distanciaCaidaMuerte)
+        {
+            Morir();
+            return;
+        }
 
         movimientoHorizontal = Input.GetAxisRaw("Horizontal");
 
