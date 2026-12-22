@@ -293,13 +293,18 @@ public class MovimientoJugador : MonoBehaviour
             }
         }
 
-        // Primer toque: salto.
-        // Segundo toque en el aire junto al muro: escalar.
+        // Si hay un muro escalable delante, Espacio inicia la escalada.
+        // Si no hay muro, Espacio conserva el salto normal.
         if (Input.GetKeyDown(KeyCode.Space) &&
             !agachado && !deslizando &&
             !atacando && !bloqueando && !escalando)
         {
-            if (enSuelo)
+            if (tocandoMuro)
+            {
+                IniciarEscalada();
+                return;
+            }
+            else if (enSuelo)
             {
                 saltando = true;
 
@@ -307,11 +312,6 @@ public class MovimientoJugador : MonoBehaviour
                     rb.linearVelocity.x,
                     fuerzaSalto
                 );
-            }
-            else if (tocandoMuro)
-            {
-                IniciarEscalada();
-                return;
             }
         }
 
