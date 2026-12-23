@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class Enemigo : MonoBehaviour
@@ -10,50 +9,47 @@ public class Enemigo : MonoBehaviour
     private Animator animator;
     private bool muerto;
     private bool tieneParametroHerido;
+    private bool tieneParametroMuerto;
+    private bool tieneTriggerMorir;
 
-    void Start()
+    private void Start()
     {
         animator = GetComponent<Animator>();
-        if (animator != null)
-        {
-            foreach (AnimatorControllerParameter parametro in animator.parameters)
-            {
-                if (parametro.name == "Herido" && parametro.type == AnimatorControllerParameterType.Trigger)
-                {
-                    tieneParametroHerido = true;
-                    break;
-                }
-            }
-
-            if (!tieneParametroHerido)
-            {
-                Debug.LogWarning("Falta el trigger Herido en el Animator del enemigo.");
-            }
-        }
-
         vidaActual = vidaMaxima;
 
         if (animator == null)
         {
-            Debug.LogError("Falta Animator en el enemigo.");
+            Debug.LogError("Falta Animator en el enemigo.", this);
+            return;
         }
+
+        tieneParametroHerido = TieneParametro(
+            "Herido",
+            AnimatorControllerParameterType.Trigger
+        );
+        tieneParametroMuerto = TieneParametro(
+            "Muerto",
+            AnimatorControllerParameterType.Bool
+        );
+        tieneTriggerMorir = TieneParametro(
+            "Morir",
+            AnimatorControllerParameterType.Trigger
+        );
     }
 
-    // RECIBIR DAÑO
     public void RecibirDano(int cantidad)
     {
         if (muerto || cantidad <= 0)
             return;
 
-        vidaActual -= cantidad;
-
+        vidaActual = Mathf.Max(0, vidaActual - cantidad);
         Debug.Log("Vida del enemigo: " + vidaActual);
 
         if (vidaActual <= 0)
         {
             Morir();
         }
-        else if (tieneParametroHerido)
+        else if (animator != null && tieneParametroHerido)
         {
             animator.ResetTrigger("Herido");
             animator.SetTrigger("Herido");
@@ -64,21 +60,48 @@ public class Enemigo : MonoBehaviour
     {
         Destroy(gameObject);
     }
-    // MORIR
-    void Morir()
+
+    private void Morir()
     {
         muerto = true;
 
-        if (animator != null)
-        {
-            if (tieneParametroHerido)
-            {
-                animator.ResetTrigger("Herido");
-            }
+        if (animator == null)
+            return;
 
+        if (tieneParametroHerido)
+            animator.ResetTrigger("Herido");
+
+        if (tieneTriggerMorir)
+        {
+            animator.ResetTrigger("Morir");
+            animator.SetTrigger("Morir");
+        }
+        else if (tieneParametroMuerto)
+        {
             animator.SetBool("Muerto", true);
+        }
+        else
+        {
+            Debug.LogWarning(
+                "El Animator del enemigo no tiene un parámetro de muerte compatible.",
+                this
+            );
         }
 
         Debug.Log("El enemigo ha muerto.");
+    }
+
+    private bool TieneParametro(
+        string nombre,
+        AnimatorControllerParameterType tipo
+    )
+    {
+        foreach (AnimatorControllerParameter parametro in animator.parameters)
+        {
+            if (parametro.name == nombre && parametro.type == tipo)
+                return true;
+        }
+
+        return false;
     }
 }

@@ -13,6 +13,13 @@ public class ObjetoRecogible : MonoBehaviour
 
     private bool recogido;
 
+    public void Configurar(TipoObjetoRecogible nuevoTipo, int nuevaCantidad = 1)
+    {
+        tipo = nuevoTipo;
+        cantidad = Mathf.Max(1, nuevaCantidad);
+        recogido = false;
+    }
+
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (recogido)
